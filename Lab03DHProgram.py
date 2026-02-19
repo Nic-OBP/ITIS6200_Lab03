@@ -51,7 +51,7 @@ class SecurePRNG:
             block = hashlib.sha256(self.state).digest()
             output += block
             # 2. Update state immediately after with a hash function (One-way progression)
-            self.state = hashlib.sha256(block + b"next_state").digest()
+            self.state = hashlib.sha256(block + b"random").digest()
         return output[:n_bytes]
 
 
